@@ -1,0 +1,5 @@
+[
+  {"session": "M1", "turns": ["What was IndusInd Bank's gross NPA ratio in Q2 FY26?", "And its net NPA?", "What was its net interest margin?"]},
+  {"session": "M2", "turns": ["What does the RBI Know Your Customer direction say about periodic updation of KYC?", "How often for high-risk customers?", "And what about low-risk customers?"]},
+  {"session": "M3", "turns": ["What was Axis Bank's capital adequacy ratio in FY 2024-25 according to its annual report?", "And its CASA?"]}
+]

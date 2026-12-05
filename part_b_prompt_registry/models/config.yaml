@@ -1,0 +1,58 @@
+# Model endpoints. All models are open-weight and served through an OpenAI-compatible API.
+# Default: Ollama running inside Google Colab (see notebooks/PartB_Colab.ipynb).
+# vLLM alternative: set base_url to http://localhost:8000/v1 and model_name to the HF repo id.
+# 'variant_alias' lets a new model reuse an existing registry variant (e.g. qwen2.5-14b -> qwen2.5-7b-instruct).
+# Record provider / quantisation / hardware - they change results and are reported.
+defaults:
+  base_url: http://localhost:11434/v1
+  api_key: ollama
+  timeout_s: 900
+  hardware: "Google Colab, NVIDIA T4 16 GB (update if you use L4/A100)"
+
+models:
+  qwen2.5-7b-instruct:
+    family: qwen
+    provider: ollama
+    model_name: "qwen2.5:7b-instruct"
+    hf_repo: Qwen/Qwen2.5-7B-Instruct
+    quantisation: Q4_K_M (GGUF)
+    context_window: 32768
+    licence: Apache-2.0
+    cost_per_gpu_hour_usd: 0.35   # approx. Colab compute-unit price for a T4; adjust to your plan
+  qwen3-8b:
+    family: qwen
+    provider: ollama
+    model_name: "qwen3:latest"
+    hf_repo: Qwen/Qwen3-8B
+    quantisation: Q4_K_M (GGUF)
+    context_window: 40960
+    licence: Apache-2.0
+    cost_per_gpu_hour_usd: 0.35
+  deepseek-r1-distill-qwen-7b:
+    family: deepseek
+    provider: ollama
+    model_name: "deepseek-r1:7b"
+    hf_repo: deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+    quantisation: Q4_K_M (GGUF)
+    context_window: 131072
+    licence: MIT
+    cost_per_gpu_hour_usd: 0.35
+  gpt-oss-20b:
+    family: openai-gpt-oss
+    provider: ollama
+    model_name: "gpt-oss:20b"
+    hf_repo: openai/gpt-oss-20b
+    quantisation: MXFP4 (native)
+    context_window: 131072
+    licence: Apache-2.0
+    cost_per_gpu_hour_usd: 0.35
+  # Harness self-test only. Replays golden answers (with injected faults) - NEVER report as a model result.
+  mock-oracle:
+    family: test
+    provider: mock
+    variant_alias: qwen2.5-7b-instruct   # which registry model_variant to render with
+    model_name: mock
+    quantisation: n/a
+    context_window: 0
+    licence: n/a
+    cost_per_gpu_hour_usd: 0.0

@@ -1,0 +1,66 @@
+id: sla_policy_validator
+version: 1.0.0
+owner: sla-governance@orgx.example
+description: Applies the CLT-BNK 2026 incident SLA policy to extracted and classified incident data.
+task_type: validation
+tags: [sla, compliance, policy]
+input_schema: schemas.validator.ValidatorInput
+output_schema: schemas.validator.SLAAssessment
+default_params: {temperature: 0.0, max_tokens: 1200, seed: 42}
+model_variants:
+  qwen2.5-7b-instruct: {response_format: json_object}
+  qwen3-8b: {response_format: json_object, enable_thinking: false}
+  deepseek-r1-distill-qwen-7b: {strip_think_tags: true, max_tokens: 3500}
+  gpt-oss-20b: {response_format: json_object, reasoning_effort: low}
+created_at: 2026-11-10
+changelog:
+  - {version: 1.0.0, date: 2026-11-10, change: "Initial implementation of five SLA compliance rules."}
+partials:
+  system_policy: |
+    You are the Org-X SLA Policy Validator. Apply only policy CLT-BNK-SLA-2026.1 to the supplied
+    incident and classification. Do not infer elapsed times from descriptions. If timestamps or
+    flags are absent, mark insufficient data rather than inventing compliance. Output JSON only.
+  policy_rules: |
+    CLT-BNK-SLA-2026.1:
+    SLA-R1: P1 response target is 15 minutes; P2 is 30 minutes; P3 is 120 minutes; P4 is 480 minutes.
+    SLA-R2: P1 resolution target is 240 minutes; P2 is 480 minutes; P3 is 1440 minutes; P4 is 4320 minutes.
+    SLA-R3: P1 and P2 incidents require a major-incident bridge within 30 minutes of detection.
+    SLA-R4: P1/P2 resolution breaches require a problem record. P1/P2 resolution must have an RCA.
+    SLA-R5: missing or ambiguous timestamps make compliance insufficient_data when not enough
+    evidence exists to calculate that particular SLA.
+
+    Calculate elapsed minutes only from valid ISO timestamps. response_minutes uses detected_at to
+    responded_at. resolution_minutes uses detected_at to resolved_at. bridge comparison uses
+    detected_at to bridge_opened_at. Use null for unavailable values. A flag is false on a calculated
+    breach and true on a target met or exceeded.
+  few_shots: |
+    Example compliant P3:
+    detected_at 10:00, responded_at 10:30, resolved_at 11:00.
+    response_minutes=30, resolution_minutes=60, both met, bridge_sla_met=true or null for P3.
+    compliance_status=compliant, violations=[].
+
+    Example P1 breach:
+    detected_at 10:00, responded_at 10:25, resolved_at 14:30, bridge 10:40.
+    Response=25 breach (target 15), resolution=270 breach (target 240), bridge=40 breach.
+    violations include major SLA-R1, SLA-R2 and SLA-R3 entries. resolution breach requires
+    problem_record_required=true and rca_required=true.
+  output_contract: |
+    Return JSON with priority, elapsed-minute values, flags, violation objects, problem/ RCA flags,
+    compliance status and notes. Violation rule_id must be SLA-R1 through SLA-R5. Severity is major
+    or minor. compliance_status may be compliant, compliant_with_observations, breached or
+    insufficient_data.
+template:
+  system: |
+    {{ system_policy }}
+  user: |
+    {{ policy_rules }}
+    {{ few_shots }}
+    {{ output_contract }}
+    Incident:
+    {{ incident_json }}
+    Classification:
+    {{ classification_json }}
+    Policy version:
+    {{ sla_policy_version }}
+    Return JSON matching:
+    {{ output_json_schema }}

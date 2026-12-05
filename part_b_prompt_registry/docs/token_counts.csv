@@ -1,0 +1,6 @@
+prompt_id,version,role,authored_tokens,runtime_schema_tokens,input_schema,output_schema,ok_ge_500
+incident_extractor,1.0.0,extraction,2044,1076,schemas.extractor.ExtractorInput,schemas.extractor.IncidentRecord,True
+rca_report_generator,1.0.0,generation,780,358,schemas.rca.RCAInput,schemas.rca.RCAReport,True
+rootcause_classifier,1.1.0,classification,568,287,schemas.classifier.RootCauseInput,schemas.classifier.RootCauseClassification,True
+sla_policy_validator,1.0.0,validation,611,564,schemas.validator.ValidatorInput,schemas.validator.SLAAssessment,True
+# tokenizer=Qwen/Qwen2.5-7B-Instruct; total_latest=4003

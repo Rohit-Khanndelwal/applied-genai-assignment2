@@ -1,0 +1,81 @@
+# Part A - Multimodal Document Retrieval System (Banking & Finance corpus)
+paths:
+  corpus_dir: "../financial files"       # sibling folder of this repo in Google Drive (PDF/PPTX, sub-folders allowed)
+  manifest: corpus/manifest.csv         # optional: file,institution,doc_type,fiscal_year,source_url
+  artifacts: artifacts                  # parsed elements, chunks, index, logs
+  ontology: ontology/ontology.yaml
+  golden: data/golden_set.jsonl
+
+parsing:
+  ocr_engine: tesseract                 # tesseract | easyocr
+  ocr_lang: eng
+  min_image_px: 120                     # skip icons / bullets smaller than this (either side)
+  dedupe_images: true                   # drop repeated logos (perceptual hash)
+  ocr_scanned_pages: true               # full-page OCR when a PDF page has (almost) no text layer
+  layout_detection: none                # none | yolo  (DocLayout-YOLO crops figures/tables from page renders)
+  yolo_weights: juliozhao/DocLayout-YOLO-DocStructBench
+  image_captioning: none                # none | vlm   (VLM caption costs tokens; OCR is the default)
+  vlm_model: qwen2.5vl:7b
+  render_dpi: 150
+  # ---- speed ----
+  workers: 0                            # parallel parser processes (0 = number of CPU cores)
+  ocr_passes: 2                         # 2 = block + sparse OCR (best recall); 1 = single sparse pass (~2x faster OCR)
+  table_min_drawings: 4                 # skip table detection on pages with fewer vector line/rect drawings
+  parse_cache: true                     # cache each parsed file in artifacts/parse_cache -> re-runs only parse new/changed files
+
+chunking:
+  strategy: structure                   # structure (heading/paragraph aware) | fixed
+  max_tokens: 320
+  overlap_tokens: 48
+  table_max_tokens: 400                 # bigger tables are split by row groups, header repeated
+  contextual_header: true               # prepend "[doc | section]" to the text that is embedded
+
+embedding:
+  model: BAAI/bge-small-en-v1.5         # alt: intfloat/e5-base-v2, BAAI/bge-base-en-v1.5, sentence-transformers/all-MiniLM-L6-v2
+  query_instruction: "Represent this sentence for searching relevant passages: "
+  passage_prefix: ""
+  batch_size: 64
+  device: auto
+
+retrieval:
+  dense_k: 50
+  bm25_k: 50
+  rrf_k: 60
+  modality_boost: 1.35                  # boost chunks whose modality matches the detected query intent
+  topic_boost: 1.15
+  rerank: true
+  reranker: BAAI/bge-reranker-base
+  rerank_top_n: 20
+  final_k: 5
+  context_token_budget: 1400            # hard cap on context tokens sent to the LLM
+  min_relevance: 0.50                   # off-domain query (no banking vocabulary) below this max bge cosine -> out of scope; calibrate with E9
+
+memory:
+  max_turns: 3
+  followup_rewrite: heuristic           # heuristic (0 tokens) | llm
+  semantic_cache: true
+  cache_threshold: 0.97
+  cache_file: artifacts/semantic_cache.json
+
+guardrails:
+  rate_limit_per_min: 20
+  burst: 5
+  max_concurrent: 4
+  max_query_chars: 1000
+  block_pii: true
+  grounding_threshold: 0.45             # min content-word overlap of an answer sentence with its cited source
+  require_citations: true
+
+llm:
+  base_url: http://localhost:11434/v1   # Ollama in Colab (OpenAI-compatible). vLLM: http://localhost:8000/v1
+  api_key: ollama
+  model: qwen2.5:7b-instruct
+  tokenizer: Qwen/Qwen2.5-7B-Instruct
+  temperature: 0.0
+  seed: 42
+  max_tokens: 400
+  timeout_s: 300
+
+prompting:
+  variant: jinja2_optimized             # zero_shot | fstring | three_shot | jinja2 | react | create | jinja2_optimized
+  optimized_prompt_file: artifacts/optimized_prompt.json

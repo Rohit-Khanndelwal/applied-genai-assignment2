@@ -1,0 +1,5 @@
+prompt_id,version,model,n_cases,schema_valid_first_pass,schema_valid_after_repair,primary_metric,primary_value,latency_p50_s,latency_p95_s,avg_input_tokens,avg_output_tokens
+incident_extractor,1.0.0,mock-oracle,9,1.0,1.0,field_accuracy,1.0,2.511300044716336e-05,3.287100116722286e-05,1254.0,47.2
+rca_report_generator,1.0.0,mock-oracle,5,1.0,1.0,field_accuracy,1.0,2.582200067990925e-05,2.671000038390048e-05,360.4,79.4
+rootcause_classifier,1.1.0,mock-oracle,7,1.0,1.0,field_accuracy,1.0,2.102699909301009e-05,2.227000004495494e-05,447.3,30.6
+sla_policy_validator,1.0.0,mock-oracle,3,1.0,1.0,field_accuracy,1.0,1.910299943119753e-05,2.2338999769999646e-05,502.3,41.3

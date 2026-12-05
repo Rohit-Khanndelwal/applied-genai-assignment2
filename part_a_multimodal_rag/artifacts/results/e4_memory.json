@@ -1,0 +1,478 @@
+[
+  {
+    "session": "M1",
+    "question": "What was IndusInd Bank's gross NPA ratio in Q2 FY26?",
+    "rewritten": "What was IndusInd Bank's gross NPA ratio in Q2 FY26?",
+    "answer": "IndusInd Bank's gross NPA ratio in Q2 FY26 was 4.68% [S2].",
+    "citations": [
+      {
+        "sid": "S2",
+        "chunk_id": "IndusInd_Bank_Investor_Presentation_Q2FY26_bbea14::p28::t64",
+        "source": "IndusInd_Bank_Investor_Presentation_Q2FY26.pdf",
+        "page": 28,
+        "modality": "table"
+      }
+    ],
+    "retrieved": [
+      "IndusInd_Bank_Investor_Presentation_Q2FY26_bbea14::p27::t62",
+      "IndusInd_Bank_Investor_Presentation_Q2FY26_bbea14::p28::t64",
+      "IndusInd_Bank_Investor_Presentation_Q2FY26_bbea14::p28::t65",
+      "IndusInd_Bank_Investor_Presentation_Q4FY26_361a98::p26::t69",
+      "IndusInd_Bank_Investor_Presentation_Q1FY26_7a7e7d::p29::t66"
+    ],
+    "route": {
+      "topics": [
+        "asset_quality"
+      ],
+      "doc_types": [
+        "financial_results"
+      ],
+      "modality_intent": "table",
+      "institutions": [
+        "IndusInd Bank"
+      ],
+      "fiscal_years": [
+        "FY26"
+      ]
+    },
+    "refused": false,
+    "reason": "",
+    "guard_flags": [],
+    "timings": {
+      "dos": 0.0001,
+      "input_guard": 0.0009,
+      "route_memory": 0.013,
+      "retrieve": 0.5959,
+      "generate": 2.5811,
+      "output_guard": 0.0006,
+      "total": 3.3905
+    },
+    "tokens": {
+      "input": 1689,
+      "output": 27,
+      "context": 1324
+    },
+    "cache": "",
+    "variant": "jinja2_optimized",
+    "grounding": 0.625,
+    "context_texts": [
+      "| \u20b9 crs | Corporate | Q2FY26 Consumer | Total | Corporate | Q1FY26 Consumer | Total |\n|---|---|---|---|---|---|---|\n| Opening Balance | 2,660 | 9,821 | 12,481 | 2,613 | 8,434 | 11,046 |\n| Fresh Additions | 64 | 2,473 | 2,537 | 245 | 2,322 | 2,567 |\n| Deductions | 62 | 2,898 | 2,960 | 198 | 935 | 1,133 |\n| -Write-offs | 10 | 2,507 | 2,517 | 122 | 542 | 664 |\n| -Upgrades | 32 | 167 | 199 | 72 | 158 | 230 |\n| -Recoveries * | 20 | 224 | 244 | 4 | 235 | 239 |\n| Gross NPA | 2,662 | 9,396 | 12,058 | 2,660 | 9,821 | 12,481 |\n| Net NPA |  |  | 3,399 |  |  | 3,721 |\n| % of Gross NPA |  |  | 3.60% |  |  | 3.64% |",
+      "|  |  |  |  |  |  |  |  |  |  |  | (\u20b9 crs) |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Q2 FY26 | CV | CE | Small CV | TW | PV | Tractor | BBG/LAP | Cards | Micro Loans | Others | Total |\n| Gross NPA | 828 | 199 | 121 | 615 | 277 | 411 | 1,061 | 386 | 4,735 | 763 | 9,396 |\n| Gross NPA % | 2.29% | 1.53% | 2.70% | 11.61% | 0.91% | 5.38% | 3.39% | 3.56% | 18.81% | 2.10% | 4.68% |",
+      "| Q1 FY26 | CV | CE | Small CV | TW | PV | Tractor | BBG/LAP | Cards | Micro Loans | Others | Total |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Gross NPA | 678 | 157 | 110 | 569 | 221 | 361 | 1,004 | 391 | 5,298 | 1,032 | 9,821 |\n| Gross NPA % | 1.88% | 1.20% | 2.50% | 10.21% | 0.73% | 4.67% | 3.24% | 3.50% | 16.39% | 2.88% | 4.74% |",
+      "| \u20b9 Crs | Q4FY25 | Q1FY26 | Q2FY26 | Q3FY26 | Q4FY26 |\n|---|---|---|---|---|---|\n| % of Gross NPA | 3.13% | 3.64% | 3.60% | 3.56% | 3.43% |\n| % of Net NPA | 0.95% | 1.12% | 1.04% | 1.04% | 1.00% |\n| Provision Coverage Ratio | 70% | 70% | 72% | 72% | 71% |\n| Provision & Contingencies | 2,522 | 1,760 | 2,631 | 2,096 | 1,482 |\n| Credit Cost (% of Avg Loans) | 2.86% | 2.11% | 3.24% | 2.62% | 1.89% |",
+      "|  |  |  |  |  |  |  |  |  |  |  | (\u20b9 crs) |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Q1 FY26 | CV | CE | Small CV | TW | PV | Tractor | BBG/LAP | Cards | Micro Loans | Others | Total |\n| Gross NPA | 678 | 157 | 110 | 569 | 221 | 361 | 1,004 | 391 | 5,298 | 1,032 | 9,821 |\n| Gross NPA % | 1.88% | 1.20% | 2.50% | 10.21% | 0.73% | 4.67% | 3.24% | 3.50% | 16.39% | 2.88% | 4.74% |"
+    ]
+  },
+  {
+    "session": "M1",
+    "question": "And its net NPA?",
+    "rewritten": "IndusInd Bank's net NPA in FY26?",
+    "answer": "IndusInd Bank's net NPA ratio in Q2 FY26 was 1.04% [S3].",
+    "citations": [
+      {
+        "sid": "S3",
+        "chunk_id": "IndusInd_Bank_Investor_Presentation_Q4FY26_361a98::p26::t69",
+        "source": "IndusInd_Bank_Investor_Presentation_Q4FY26.pdf",
+        "page": 26,
+        "modality": "table"
+      }
+    ],
+    "retrieved": [
+      "IndusInd_Bank_Investor_Presentation_Q2FY26_bbea14::p27::t63",
+      "IndusInd_Bank_Investor_Presentation_Q1FY26_7a7e7d::p28::t65",
+      "IndusInd_Bank_Investor_Presentation_Q4FY26_361a98::p26::t69",
+      "IndusInd_Bank_Investor_Presentation_Q1FY27_45dbe5::p24::t33",
+      "IndusInd_Bank_Earnings_Call_Q3FY26_eaff4b::p8::t20"
+    ],
+    "route": {
+      "topics": [
+        "asset_quality"
+      ],
+      "doc_types": [],
+      "modality_intent": "table",
+      "institutions": [
+        "IndusInd Bank"
+      ],
+      "fiscal_years": [
+        "FY26"
+      ]
+    },
+    "refused": false,
+    "reason": "",
+    "guard_flags": [
+      "follow_up_rewritten"
+    ],
+    "timings": {
+      "dos": 0.0,
+      "input_guard": 0.0,
+      "route_memory": 0.0014,
+      "retrieve": 0.3963,
+      "generate": 1.946,
+      "output_guard": 0.0003,
+      "total": 2.3576
+    },
+    "tokens": {
+      "input": 1529,
+      "output": 27,
+      "context": 1118
+    },
+    "cache": "",
+    "variant": "jinja2_optimized",
+    "grounding": 0.5,
+    "context_texts": [
+      "| \u20b9 crs | Corporate | Q2FY26 Consumer | Total | Corporate | Q1FY26 Consumer | Total |\n|---|---|---|---|---|---|---|\n| % of Net NPA |  |  | 1.04% |  |  | 1.12% |\n| Provision Coverage Ratio (PCR) |  |  | 72% |  |  | 70% |\n| Restructured Advances |  |  | 0.08% |  |  | 0.10% |",
+      "| \u20b9 crs | Corporate | Q1FY26 Consumer | Total | Corporate | Q4FY25 Consumer | Total |\n|---|---|---|---|---|---|---|\n| % of Net NPA |  |  | 1.12% |  |  | 0.95% |\n| Provision Coverage Ratio (PCR) |  |  | 70% |  |  | 70% |\n| Restructured Advances |  |  | 0.10% |  |  | 0.12% |",
+      "| \u20b9 Crs | Q4FY25 | Q1FY26 | Q2FY26 | Q3FY26 | Q4FY26 |\n|---|---|---|---|---|---|\n| % of Gross NPA | 3.13% | 3.64% | 3.60% | 3.56% | 3.43% |\n| % of Net NPA | 0.95% | 1.12% | 1.04% | 1.04% | 1.00% |\n| Provision Coverage Ratio | 70% | 70% | 72% | 72% | 71% |\n| Provision & Contingencies | 2,522 | 1,760 | 2,631 | 2,096 | 1,482 |\n| Credit Cost (% of Avg Loans) | 2.86% | 2.11% | 3.24% | 2.62% | 1.89% |",
+      "23\n0.14%\n0.26%\n0.17% 0.17%\n0.12%\nQ1 FY26 Q2 FY26 Q3 FY26 Q4 FY26 Q1 FY27\nStressed Assets and Provisions\nRestructured Book and Net Security Receipts (% of Net Advances) Gross NPA and Net NPA (%)\nRestructured Book and Net Security Receipts (% of Net Advances) Provision Coverage Ratio (%)\nRestructured Book and Net Security Receipts (% of Net Advances) SMA1 and SMA2 (% of Net Advances)*\nRestructured Book and Net Security Receipts (% of Net Advances) Restructured Book and Net Security Receipts (% of Net Advances)\n*as reported to CRILC: outstanding loan book with customers having exposure of Rs.5crs or above\n3.64% 3.60% 3.56% 3.43% 3.25%\n1.12% 1.04% 1.04% 1.00% 0.95%\nQ1 FY26 Q2 FY26 Q3 FY26 Q4 FY26 Q1 FY27\nGNPA NNPA\n70%\n72% 72% 71% 71%\nQ1 FY26 Q2 FY26 Q3 FY26 Q4 FY26 Q1 FY27",
+      "IndusInd Bank Limited\nJanuary 23, 2026\nPage 8 of 16\nWith this, we can now open for Q&A. We have revamped our investor presentation providing more disclosures. We will continue to refine these as we progress, and any feedback is welcome.\nModerator: Thank you very much. We will now begin with the question-and-answer session. The first question is from line of Kunal Shah from Citigroup. Please go ahead. Kunal Shah, can I request to unmute your line and proceed with your question?\nKunal Shah: Yes. So the first question was on net NPA. It is still at 1.04% and slippages also appear to be sticky across the segments. So when we look at it like say MFI, yes, it has been at still more than Rs. 1,000 odd crores, but vehicles still continuing at 690. When we look at the consumer banking still closer to like Rs. 470 odd crores. So there, there is not much of an improvement on this slippage. And eventually when we look at it on the net NPA side, we indicated that we would endeavor to bring it down to 0.4%-0.5% odd. But it doesn't seem like there has been the increase in the provisioning coverage. So if you can share in terms of what would be the plans with respect to net NPA?"
+    ]
+  },
+  {
+    "session": "M1",
+    "question": "What was its net interest margin?",
+    "rewritten": "What was IndusInd Bank's net interest margin in FY26?",
+    "answer": "I could not find enough evidence in the indexed documents to answer this reliably.",
+    "citations": [],
+    "retrieved": [
+      "IndusInd_Bank_Investor_Presentation_Q1FY26_7a7e7d::p29::t66",
+      "IndusInd_Bank_Investor_Presentation_Q2FY26_bbea14::p3::t2",
+      "IndusInd_Bank_Investor_Presentation_Q2FY26_bbea14::p28::t64",
+      "IndusInd_Bank_Investor_Presentation_Q1FY26_7a7e7d::p3::t3",
+      "IndusInd_Bank_Investor_Presentation_Q4FY26_361a98::p26::t69"
+    ],
+    "route": {
+      "topics": [
+        "profitability"
+      ],
+      "doc_types": [],
+      "modality_intent": "table",
+      "institutions": [
+        "IndusInd Bank"
+      ],
+      "fiscal_years": [
+        "FY26"
+      ]
+    },
+    "refused": true,
+    "reason": "no_evidence",
+    "guard_flags": [
+      "follow_up_rewritten",
+      "refusal"
+    ],
+    "timings": {
+      "dos": 0.0,
+      "input_guard": 0.0001,
+      "route_memory": 0.0009,
+      "retrieve": 0.4469,
+      "generate": 1.8877,
+      "output_guard": 0.0,
+      "total": 2.3497
+    },
+    "tokens": {
+      "input": 1785,
+      "output": 16,
+      "context": 1377
+    },
+    "cache": "",
+    "variant": "jinja2_optimized",
+    "grounding": 1.0,
+    "context_texts": [
+      "|  |  |  |  |  |  |  |  |  |  |  | (\u20b9 crs) |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Q1 FY26 | CV | CE | Small CV | TW | PV | Tractor | BBG/LAP | Cards | Micro Loans | Others | Total |\n| Gross NPA | 678 | 157 | 110 | 569 | 221 | 361 | 1,004 | 391 | 5,298 | 1,032 | 9,821 |\n| Gross NPA % | 1.88% | 1.20% | 2.50% | 10.21% | 0.73% | 4.67% | 3.24% | 3.50% | 16.39% | 2.88% | 4.74% |",
+      "Key Financial Highlights for Q2 FY26\nLoans\n\u20b9 3,25,881 crs\n(9)% YoY (2)% QoQ\nDeposits\n\u20b9 3,89,600 crs\n(6)% YoY (2)% QoQ\nCASA\n\u20b9 1,19,771 crs\n(19)% YoY (4)% QoQ\nTerm Deposits\n\u20b9 2,69,829 crs\n2% YoY (1)% QoQ\nTotal Assets\n\u20b9 5,27,490 crs\n(3)% YoY (2)% QoQ\nNet Interest Income\n\u20b9 4,409 crs\n(18)% YoY (5)% QoQ\nTotal Other Income\n\u20b9 1,651 crs\n(24)% YoY (23)% QoQ\nRevenue\n\u20b9 6,060 crs\n(20)%YoY (11)% QoQ\nOperating Profit\n\u20b9 2,047 crs\n(43)% YoY (20)% QoQ\nNet Profit\n\u20b9 (437) crs\nNA YoY NA QoQ\nNet Interest Margin\n3.32%\n(76) bps YoY (14) bps QoQ\nReturn on Assets\n(0.33)%\n(133) bps YoY (78) bps QoQ\nReturn on Equity\n(2.68)%\nCost to Income\n66.22%",
+      "|  |  |  |  |  |  |  |  |  |  |  | (\u20b9 crs) |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Q2 FY26 | CV | CE | Small CV | TW | PV | Tractor | BBG/LAP | Cards | Micro Loans | Others | Total |\n| Gross NPA | 828 | 199 | 121 | 615 | 277 | 411 | 1,061 | 386 | 4,735 | 763 | 9,396 |\n| Gross NPA % | 2.29% | 1.53% | 2.70% | 11.61% | 0.91% | 5.38% | 3.39% | 3.56% | 18.81% | 2.10% | 4.68% |",
+      "IndusInd Bank at a Glance\n5 th Largest Private Bank with Disproportionately Large Distribution Network\nUniversal Banking Approach with Diversified Loan & Deposit Mix\nStrong Domain Expertise Long Vintage across Cycles\nRobust Balance Sheet with Strong Capital Adequacy\nKey Profitability Metrics\n\u20b9 3,33,694 crs Loans\n\u20b9 3,97,144 crs Deposits Diversified Across Products and Geographies`\n42 mn Customers Across Segments\n7,211 Group Network Pan India\nInnovative Digital Approach Overall Digital Transaction Mix at 93% 31% CASA Stable Low-cost Deposits 60:40 Loan Mix Retail vs Wholesale\nVehicle Finance 29% of the Loan Book Micro Finance 8% of the Loan Book Gems & Jewellery 3% of the Loan Book\n141% Average LCR Well above regulatory requirement 16.63% CRAR Tier 1: 15.48% | Tier 2: 1.16%\n(Excluding Q1 FY 26 PAT)\n70% PCR GNPA 3.64% | NNPA 1.12%\n3.08% Operating Profit Margin to Loans 62.23% Cost to Income 3.46% Net Interest Margin\n2",
+      "| \u20b9 Crs | Q4FY25 | Q1FY26 | Q2FY26 | Q3FY26 | Q4FY26 |\n|---|---|---|---|---|---|\n| % of Gross NPA | 3.13% | 3.64% | 3.60% | 3.56% | 3.43% |\n| % of Net NPA | 0.95% | 1.12% | 1.04% | 1.04% | 1.00% |\n| Provision Coverage Ratio | 70% | 70% | 72% | 72% | 71% |\n| Provision & Contingencies | 2,522 | 1,760 | 2,631 | 2,096 | 1,482 |\n| Credit Cost (% of Avg Loans) | 2.86% | 2.11% | 3.24% | 2.62% | 1.89% |"
+    ]
+  },
+  {
+    "session": "M2",
+    "question": "What does the RBI Know Your Customer direction say about periodic updation of KYC?",
+    "rewritten": "What does the RBI Know Your Customer direction say about periodic updation of KYC?",
+    "answer": "According to the Reserve Bank of India's (RBI) (Commercial Banks \u2013 Know Your Customer) Directions, 2025, banks are required to adopt a risk-based approach for periodic updation of KYC. High-risk customers need to have their KYC updated at least once every two years, medium-risk customers once every eight years, and low-risk customers once every ten years from the date of account opening or last KYC updation. [S2]",
+    "citations": [
+      {
+        "sid": "S2",
+        "chunk_id": "RBI_Master_Direction_Know_Your_Customer_2025_ee953f::p42::t76",
+        "source": "RBI_Master_Direction_Know_Your_Customer_2025.pdf",
+        "page": 42,
+        "modality": "text"
+      }
+    ],
+    "retrieved": [
+      "RBI_Master_Direction_Branch_Authorisation_2025_ecd838::p29::t51",
+      "RBI_Master_Direction_Know_Your_Customer_2025_ee953f::p42::t76",
+      "RBI_Trend_Progress_Banking_2024_25_Ch3_Domestic__db9cd8::p6::t14",
+      "RBI_Master_Direction_Know_Your_Customer_2025_ee953f::p4::t5",
+      "RBI_Annual_Report_2025_26_06_Regulation_Supervis_e28d0f::p7::t18"
+    ],
+    "route": {
+      "topics": [
+        "kyc_aml"
+      ],
+      "doc_types": [],
+      "modality_intent": null,
+      "institutions": [
+        "Reserve Bank of India"
+      ],
+      "fiscal_years": []
+    },
+    "refused": false,
+    "reason": "",
+    "guard_flags": [],
+    "timings": {
+      "dos": 0.0,
+      "input_guard": 0.0001,
+      "route_memory": 0.002,
+      "retrieve": 0.6451,
+      "generate": 4.3422,
+      "output_guard": 0.0015,
+      "total": 5.0101
+    },
+    "tokens": {
+      "input": 1732,
+      "output": 96,
+      "context": 1389
+    },
+    "cache": "",
+    "variant": "jinja2_optimized",
+    "grounding": 0.9,
+    "context_texts": [
+      "C.5 KYC Norms\n75. KYC and AML procedures, as laid down in the Reserve Bank of India\n(Commercial Banks \u2013 Know Your Customer) Directions, 2025 shall be followed\nin all cases. The bank may, if necessary, use the services of the BC for\npreliminary work relating to account opening formalities. However, ensuring\ncompliance with KYC and AML norms under the BC model shall be the\nresponsibility of the bank. BCs may also be used for Updation / Periodic Updation\nof KYC.",
+      "42\nespecially accounts of Multi-level Marketing (MLM) companies.\nExplanation : The bank shall subject high-risk accounts to more intensified monitorin g .\nExplanation : Cases where a large number of cheque books are sought by the company\nand / or multiple small deposits (generally in cash) across the country in one bank\naccount and / or where a large number of cheques are issued bearing similar amounts\n/ dates, shall be immediately reported to RBI and other appropriate authorities such as\nFIU-IND.\n42. Updation / Periodic Updation of KYC\n(1) The bank shall adopt a risk-based approach for periodic updation of KYC ensuring\nthat it keeps the information or data collected under CDD is kept up-to-date and\nrelevant, particularly where there is high risk. However, the bank shall carry out periodic\nupdation at least once in every two years for high-risk customers, once in every eight\nyears for medium risk customers and once in every 10 years for low-risk customers\nfrom the date of opening of the account / last KYC updation. The bank shall document\nits policy in this regard as part of the bank\u2019s internal KYC policy duly approved\nby the Board of Directors of bank or any committee of the Board to which power has been\ndelegated.\n(2) Notwithstanding the provisions given above, in respect of an individual customer\nwho is categorised as low-risk, the bank shall allow all transactions and ensure the",
+      "32\nReport on Trend and Progress of Banking in India 2024-25\ngold collateral earlier applicable to co-operative\nbanks and RRBs were removed.\nIII.21 To support borrowers engaged in\nindustries using gold as input and to widen access\nto credit, the Reserve Bank amended the Lending\nAgainst Gold and Silver Collateral Directions on\nSeptember 29, 2025. While banks are generally\nprohibited from lending for purchase of gold or\nlending against the collateral of primary gold/\nsilver, earlier guidelines permitted SCBs to grant\nneed-based working capital loans to jewellers.\nThe Reserve Bank has extended the permission\nfurther to Tier 3 and 4 UCBs to provide need-\nbased working capital finance to borrowers\nwho use gold or silver as a raw material, or as\nan input in their manufacturing or industrial\nprocessing activity.\n3.8 Know Your Customer Amendments\nIII.22 In order to further ease the process of\nknow your customer (KYC) updation for the\ncustomers, the Reserve Bank amended the KYC\nDirections on June 12, 2025. In respect of an\nindividual customer, who is categorised as low\nrisk, the RE shall allow all transactions and\nensure the updation of KYC within one year of its\ndue date for KYC or by June 30, 2026, whichever\nis later. Accounts of such customers shall be\nsubjected to regular monitoring. Banks are\nallowed to use business correspondents (BCs)\nto obtain self-declarations from the customers",
+      "4\nChapter I \u2013 Preliminary\nA. Short Title and Commencement.\n1. These Directions shall be called the Reserve Bank of India (Commercial Banks \u2013\nKnow Your Customer) Directions, 2025.\n2. These directions shall come into effect on the day they are placed on the official\nwebsite of the RBI.\nB. Applicability\n3. These directions shall be applicable to Commercial Banks (hereinafter collectively\nreferred to as 'banks' and individually as a 'bank') .\nFor the purpose of these Directions, \u2018Commercial Banks\u2019 mean banking companies\n(other than Small Finance Banks, Payment Banks, and Local Area Banks),\ncorresponding new banks, and the State Bank of India, as defined respectively under\nclauses (c), (da), and (nc) of Section 5 of the Banking Regulation Act, 1949.\n4. These directions shall also apply to those branches and majority-owned subsidiaries\nof the bank which are located abroad, to the extent they are not contradictory to the\nlocal laws in the host country, provided that:\n(1) where applicable laws and regulations prohibit implementation of these guidelines,\nthe bank shall bring the same to the notice of the RBI. The RBI may advise the bank\nto take further necessary action, including application of additional measures to\nmanage the ML / TF risks.\n(2) in case there is a variance in KYC / AML standards prescribed by the RBI and the\nhost country regulators, branches / subsidiaries of the bank shall adopt the more\nstringent regulation of the two.",
+      "Review of Reserve Bank of India (Know Your Customer) Directions, 2025\nVI.30 To ease the processes of \u2018KYC\u2019 and \u2018updation of KYC\u2019 for customers as well as REs, instructions were issued on June 12, 2025 and August 14, 2025. Key reforms include: (i) Central KYC Record Registry (CKYCR) as first reference point for KYC; (ii) use of business correspondents (BCs) for KYC updation; (iii) No denial of services to public, especially the economically/ socially disadvantaged, including the persons with disabilities (PwDs); (iv) all transactions allowed for low-risk individual customers and updation of KYC within one year from the due date or June 30, 2026, whichever is later; and (v) mandatory intimations for periodic updation of KYC.\nReserve Bank of India (Project Finance) Directions, 2025\nVI.31 Final directions were issued on June 19, 2025 establishing a principle-based regime for resolution of stress in project finance. Key measures included permitting deferment of date of commencement of commercial operations (DCCO) [up to 2 years for non-infra and 3 years for infra] without asset classification downgrade, and risk mitigation requirements such as"
+    ]
+  },
+  {
+    "session": "M2",
+    "question": "How often for high-risk customers?",
+    "rewritten": "How often for high-risk customers?",
+    "answer": "I could not find enough evidence in the indexed documents to answer this reliably.",
+    "citations": [],
+    "retrieved": [
+      "RBI_Master_Direction_Know_Your_Customer_2025_ee953f::p42::t76",
+      "SBI_Annual_Report_2024_25_Directors_Report_1bc863::p70::t191",
+      "Axis_Bank_Annual_Report_2024_25_Governance_654da0::p14::t23",
+      "RBI_Master_Direction_IRACP_Norms_2025_5a2020::p40::t96",
+      "RBI_Master_Direction_Know_Your_Customer_2025_ee953f::p23::t40"
+    ],
+    "route": {
+      "topics": [],
+      "doc_types": [],
+      "modality_intent": null,
+      "institutions": [],
+      "fiscal_years": []
+    },
+    "refused": true,
+    "reason": "no_evidence",
+    "guard_flags": [
+      "unsupported_numbers(2025,)"
+    ],
+    "timings": {
+      "dos": 0.0,
+      "input_guard": 0.0001,
+      "route_memory": 0.0008,
+      "retrieve": 0.6158,
+      "generate": 2.8604,
+      "output_guard": 0.0005,
+      "total": 3.4903
+    },
+    "tokens": {
+      "input": 1634,
+      "output": 49,
+      "context": 1228
+    },
+    "cache": "",
+    "variant": "jinja2_optimized",
+    "grounding": 0.565,
+    "context_texts": [
+      "42\nespecially accounts of Multi-level Marketing (MLM) companies.\nExplanation : The bank shall subject high-risk accounts to more intensified monitorin g .\nExplanation : Cases where a large number of cheque books are sought by the company\nand / or multiple small deposits (generally in cash) across the country in one bank\naccount and / or where a large number of cheques are issued bearing similar amounts\n/ dates, shall be immediately reported to RBI and other appropriate authorities such as\nFIU-IND.\n42. Updation / Periodic Updation of KYC\n(1) The bank shall adopt a risk-based approach for periodic updation of KYC ensuring\nthat it keeps the information or data collected under CDD is kept up-to-date and\nrelevant, particularly where there is high risk. However, the bank shall carry out periodic\nupdation at least once in every two years for high-risk customers, once in every eight\nyears for medium risk customers and once in every 10 years for low-risk customers\nfrom the date of opening of the account / last KYC updation. The bank shall document\nits policy in this regard as part of the bank\u2019s internal KYC policy duly approved\nby the Board of Directors of bank or any committee of the Board to which power has been\ndelegated.\n(2) Notwithstanding the provisions given above, in respect of an individual customer\nwho is categorised as low-risk, the bank shall allow all transactions and ensure the",
+      "\u2022 High-Risk and Very High-Risk branches identified through the Bank\u2019s AI/ML engine\n\u2022 Suo-moto investigations were conducted across 1,889 branches to proactively strengthen preventive vigilance mechanisms.\nTrends in Vigilance Case Referrals\n\u2022 Vigilance case referrals increased to 3,772 during FY2025, compared to 2,990 in the previous year.\nOf the total cases referred:\n887 cases were converted into Vigilance cases, up from 716 cases last year, reflecting heightened vigilance and early detection efforts.\nAsset & Liability Management\nEffective Assets and Liabilities Management (ALM) is essential for a bank\u2019s sustainable and qualitative growth. Your Bank\u2019s ALM strives to strengthen the Balance Sheet by reviewing the market dynamics, picking up signals emanating therefrom, and maintaining regulatory requirements while creating value.\nAs a part of commitment for sound Risk Management practices, your Bank regularly reviews its Internal Policies on \u2018Interest rates on Deposits\u2019 and \u2018Asset and Liability Management\u2019 to adapt to the changes in market conditions. Your Bank further undertakes Stress Tests and Reverse Stress Tests to address any risks that may arise as a worst-case scenario.\nStudies are carried out at regular intervals to assess customer behaviour to impart proper treatment of non-contractual assets and liabilities while evaluating liquidity position. Behavioural studies are conducted at half-yearly intervals to ensure the proper placement of outflows/ inflows in liquidity and interest rate sensitivity statements, which may result",
+      "Risk management\nRetail Banking Product\u2013specific scorecards are used for retail customers, including small businesses and small agriculture borrowers. An independent validation team rigorously evaluates these credit models to ensure robust discriminatory power, precise calibration, and long\u2013term stability.\nRisk (VaR), stress tests, back tests, and scenario analysis, as well as non\u2013statistical measures such as position limits, Marked\u2013to\u2013Market (MTM) evaluations, and stop\u2013loss limits, to manage risk effectively.\nVaR Calculation VaR is calculated using a historical simulation at a 99% confidence level over a one\u2013day holding period, based on a 250\u2013day horizon, and bolstered by continuous back testing and stress testing.\nThis ensures a proactive and resilient approach to managing market risk aligned with the Bank\u2019s risk appetite.\nIncrease No Change\n189",
+      "| Risk category | ECGC Classification | Provisioning Requirement in per cent) |\n|---|---|---|\n| Insignificant | A1 | 0.25 |\n| Low Risk | A2 | 0.25 |\n| Moderately Low Risk | B1 | 5 |\n| Moderate Risk | B2 | 20 |\n| Moderately High Risk | C1 | 25 |\n| High Risk | C2 | 100 |\n| Very High Risk | D | 100 |",
+      "23\nChapter IV \u2013 Risk Management\n20. For risk management, the bank shall have a risk-based approach which includes\nthe following:\n(1) The bank shall categorise customers into low, medium, and high-risk categories,\nbased on its assessment and risk perception.\n(2) The bank may lay down broad principles for the risk-categorisation of customers.\n(3) The bank shall undertake risk categorisation based on parameters such as the\ncustomer\u2019s identity, social / financial status, nature of business activity, and information\nabout the customer\u2019s business and its location, geographical risk covering customers\nas well as transactions, type of products / services offered, delivery channel used for\ndelivery of products / services, types of transactions undertaken such as cash, cheque\n/ monetary instruments, wire transfers, forex transactions, etc. The bank may also\nfactor in the ability to confirm identity documents through online or other services\noffered by issuing authorities, while considering customer\u2019s identity.\n(4) The bank shall keep the risk categorisation of a customer and the specific reasons\nfor such categorisation confidential and shall not reveal this information to the customer\nto avoid tipping off.\nProvided that the bank collects various other non-intrusive information from different\ncategories of customers relating to the perceived risk, and specifies the same in the\nKYC policy.\nExplanation : The bank may also use the FATF Public Statement, the reports and\nguidance notes on KYC / AML issued by the Indian Banks Association (IBA), and other\nagencies, etc., in its risk assessment."
+    ]
+  },
+  {
+    "session": "M2",
+    "question": "And what about low-risk customers?",
+    "rewritten": "what about low-risk customers for often high-risk customers?",
+    "answer": "For low-risk customers, banks are required to update KYC at least once every two years [S1]. This periodic updation policy does not specify a different frequency for high-risk customers, focusing instead on more intensive monitoring for them [S1].",
+    "citations": [
+      {
+        "sid": "S1",
+        "chunk_id": "RBI_Master_Direction_Know_Your_Customer_2025_ee953f::p42::t76",
+        "source": "RBI_Master_Direction_Know_Your_Customer_2025.pdf",
+        "page": 42,
+        "modality": "text"
+      }
+    ],
+    "retrieved": [
+      "RBI_Master_Direction_Know_Your_Customer_2025_ee953f::p42::t76",
+      "RBI_Master_Direction_Know_Your_Customer_2025_ee953f::p23::t40",
+      "RBI_Master_Direction_Know_Your_Customer_2025_ee953f::p42::t77",
+      "RBI_Master_Direction_IRACP_Norms_2025_5a2020::p40::t96",
+      "RBI_Master_Direction_Asset_Liability_Management__3d9643::p48::t83"
+    ],
+    "route": {
+      "topics": [],
+      "doc_types": [],
+      "modality_intent": null,
+      "institutions": [],
+      "fiscal_years": []
+    },
+    "refused": false,
+    "reason": "",
+    "guard_flags": [
+      "follow_up_rewritten"
+    ],
+    "timings": {
+      "dos": 0.0,
+      "input_guard": 0.0001,
+      "route_memory": 0.0013,
+      "retrieve": 0.6682,
+      "generate": 2.9153,
+      "output_guard": 0.0007,
+      "total": 3.599
+    },
+    "tokens": {
+      "input": 1637,
+      "output": 51,
+      "context": 1277
+    },
+    "cache": "",
+    "variant": "jinja2_optimized",
+    "grounding": 0.608,
+    "context_texts": [
+      "42\nespecially accounts of Multi-level Marketing (MLM) companies.\nExplanation : The bank shall subject high-risk accounts to more intensified monitorin g .\nExplanation : Cases where a large number of cheque books are sought by the company\nand / or multiple small deposits (generally in cash) across the country in one bank\naccount and / or where a large number of cheques are issued bearing similar amounts\n/ dates, shall be immediately reported to RBI and other appropriate authorities such as\nFIU-IND.\n42. Updation / Periodic Updation of KYC\n(1) The bank shall adopt a risk-based approach for periodic updation of KYC ensuring\nthat it keeps the information or data collected under CDD is kept up-to-date and\nrelevant, particularly where there is high risk. However, the bank shall carry out periodic\nupdation at least once in every two years for high-risk customers, once in every eight\nyears for medium risk customers and once in every 10 years for low-risk customers\nfrom the date of opening of the account / last KYC updation. The bank shall document\nits policy in this regard as part of the bank\u2019s internal KYC policy duly approved\nby the Board of Directors of bank or any committee of the Board to which power has been\ndelegated.\n(2) Notwithstanding the provisions given above, in respect of an individual customer\nwho is categorised as low-risk, the bank shall allow all transactions and ensure the",
+      "23\nChapter IV \u2013 Risk Management\n20. For risk management, the bank shall have a risk-based approach which includes\nthe following:\n(1) The bank shall categorise customers into low, medium, and high-risk categories,\nbased on its assessment and risk perception.\n(2) The bank may lay down broad principles for the risk-categorisation of customers.\n(3) The bank shall undertake risk categorisation based on parameters such as the\ncustomer\u2019s identity, social / financial status, nature of business activity, and information\nabout the customer\u2019s business and its location, geographical risk covering customers\nas well as transactions, type of products / services offered, delivery channel used for\ndelivery of products / services, types of transactions undertaken such as cash, cheque\n/ monetary instruments, wire transfers, forex transactions, etc. The bank may also\nfactor in the ability to confirm identity documents through online or other services\noffered by issuing authorities, while considering customer\u2019s identity.\n(4) The bank shall keep the risk categorisation of a customer and the specific reasons\nfor such categorisation confidential and shall not reveal this information to the customer\nto avoid tipping off.\nProvided that the bank collects various other non-intrusive information from different\ncategories of customers relating to the perceived risk, and specifies the same in the\nKYC policy.\nExplanation : The bank may also use the FATF Public Statement, the reports and\nguidance notes on KYC / AML issued by the Indian Banks Association (IBA), and other\nagencies, etc., in its risk assessment.",
+      "who is categorised as low-risk, the bank shall allow all transactions and ensure the\nupdation of KYC within one year of its falling due for KYC or up to June 30, 2026,\nwhichever is later. The bank shall subject accounts of such customers to regular\nmonitoring. This shall also apply to low-risk individual customers for whom periodic\nupdation of KYC has already fallen due.\n(3) Individuals :\n(i) No change in KYC information: In case of no change in the KYC information, the\nbank shall obtain a self-declaration from the customer in this regard through the\ncustomer\u2019s email-id registered with the bank, customer\u2019s mobile number registered\nwith the bank, ATMs, or digital channels (such as online banking / internet banking,\nmobile application of bank) letter, etc.\n(ii) Change in address: In case of a change only in the address details of the\ncustomer, the bank shall obtain a self-declaration of the new address from the",
+      "| Risk category | ECGC Classification | Provisioning Requirement in per cent) |\n|---|---|---|\n| Insignificant | A1 | 0.25 |\n| Low Risk | A2 | 0.25 |\n| Moderately Low Risk | B1 | 5 |\n| Moderate Risk | B2 | 20 |\n| Moderately High Risk | C1 | 25 |\n| High Risk | C2 | 100 |\n| Very High Risk | D | 100 |",
+      "47\neasily and immediately converted into cash at little or no loss of value. The\nliquidity of an asset is assessed considering the applicable stress scenario, the\nvolume to be monetized, and timeframe considered. The HQLA shall be capable\nof generating liquidity without incurring large discounts due to fire-sale discounts\neven in times of stress.\n115. All assets in the stock of HQLA shall possess certain fundamental characteristics\nand market related characteristics, and are subject to certain operational\nrequirements, as prescribed below.\nE.1 Fundamental characteristics\n116. Low risk: Assets that are less risky usually have higher liquidity. Characteristics\ncontributing to reduced risk and enhanced liquidity may include the high credit\nstanding of the issuer, low degree of subordination, low duration, low legal risk,\nlow inflation risk, and denomination in a convertible currency with low foreign\nexchange risk.\n117. Ease and certainty of valuation: In order to qualify as HQLA, an asset should\nhave standardised, homogenous, and simple structure, making it more fungible.\nThe pricing formula of such an asset must be easy to calculate, transparent, in\nuse by industry practitioners, and not depend on strong assumptions. The inputs\ninto the pricing formula must also be publicly available. Based on these criteria,\na bank shall not include structured or exotic products in its stock of HQLA.\n118. Low correlation with risky assets: Assets in the stock of HQLA should have low\ncorrelation with risky assets. A bank shall not include assets with wrong-way"
+    ]
+  },
+  {
+    "session": "M3",
+    "question": "What was Axis Bank's capital adequacy ratio in FY 2024-25 according to its annual report?",
+    "rewritten": "What was Axis Bank's capital adequacy ratio in FY 2024-25 according to its annual report?",
+    "answer": "Axis Bank's capital adequacy ratio in FY 2024-25 was 17.07% [S1].",
+    "citations": [
+      {
+        "sid": "S1",
+        "chunk_id": "Axis_Bank_Annual_Report_2024_25_Statutory_Report_cdd4ed::p38::t395",
+        "source": "Axis_Bank_Annual_Report_2024-25_Statutory_Reports.pdf",
+        "page": 38,
+        "modality": "table"
+      }
+    ],
+    "retrieved": [
+      "Axis_Bank_Annual_Report_2024_25_Statutory_Report_cdd4ed::p38::t395",
+      "Axis_Bank_Annual_Report_2024_25_Business_Perform_fa754f::p21::t49",
+      "Axis_Bank_Annual_Report_2024_25_KPIs_c19f9b::p1::t0",
+      "Axis_Bank_Annual_Report_2024_25_Business_Perform_fa754f::p23::t53",
+      "Axis_Bank_Annual_Report_2024_25_KPIs_c19f9b::p3::t4"
+    ],
+    "route": {
+      "topics": [
+        "capital_adequacy"
+      ],
+      "doc_types": [
+        "annual_report"
+      ],
+      "modality_intent": "table",
+      "institutions": [
+        "Axis Bank"
+      ],
+      "fiscal_years": [
+        "FY24",
+        "FY25"
+      ]
+    },
+    "refused": false,
+    "reason": "",
+    "guard_flags": [],
+    "timings": {
+      "dos": 0.0,
+      "input_guard": 0.0001,
+      "route_memory": 0.0012,
+      "retrieve": 0.5187,
+      "generate": 1.9995,
+      "output_guard": 0.0004,
+      "total": 2.5337
+    },
+    "tokens": {
+      "input": 1272,
+      "output": 30,
+      "context": 880
+    },
+    "cache": "",
+    "variant": "jinja2_optimized",
+    "grounding": 0.667,
+    "context_texts": [
+      "| PARTICULARS | 2024-25 |\n|---|---|\n| Tier I capital Tier II capital Out of which - Tier II capital instruments - Other eligible for Tier II capital Total capital qualifying for computation of capital adequacy ratio Total risk-weighted assets and contingencies Total capital adequacy ratio Out of above - Common equity tier I capital ratio - Tier I capital ratio - Tier II capital ratio | 173,944 |\n|  | 23,113 |\n|  | 14,846 |\n|  | 8,267 |\n|  | 197,057 |\n|  | 1,154,075 |\n|  | 17.07% |\n|  | 14.67% |\n|  | 15.07% |\n|  | 2.00% |",
+      "KE Y PERFORMANCE INDIC ATORS Sustained momentum, strong fundamentals\nAxis Bank delivered steady growth in fiscal 2025, with a five\u2013year market share gain of 5.5% in deposits and 5.7% in advances. A 46% return on domestic subsidiaries, robust provision buffers, and 1.15% standard asset coverage ratio reflect our consistent performance and sharp execution.\nBalance Sheet\nBusiness performance review\nIntegrated Annual Report 2024-25 88",
+      "KE Y PERFORMANCE INDIC ATORS Sustained momentum, strong fundamentals\nAxis Bank delivered steady growth in fiscal 2025, with a five\u2013year market share gain of 5.5% in deposits and 5.7% in advances. A 46% return on domestic subsidiaries, robust provision buffers, and 1.15% standard asset coverage ratio reflect our consistent performance and sharp execution.\nBalance Sheet\nBusiness performance review\nIntegrated Annual Report 2024-25 88",
+      "Tier 1 Capital (%)\nFY 2024\u201325\nFY 2023\u201324\nFY 2022\u201323\nFY 2021\u201322\nFY 2020\u201321 16.47\n16.34\n14.57\n14.20\n14.67\nGross NPA (%)\nFY 2024\u201325\nFY 2023\u201324\nFY 2022\u201323\nFY 2021\u201322\nFY 2020\u201321 3.70\n2.82\n2.02\n1.43\n1.28\n^y\u2013o\u2013y growth\n11 % in PAT of domestic subsidiaries\n11 % in Axis Finance PAT\n45 % in Axis Securities Broking Revenue\n33 % in Axis Capital Revenue from operations\n9 % in Axis AMC Equity QAAUM\nIntegrated Annual Report 2024-25 90",
+      "Tier 1 Capital (%)\nFY 2024\u201325\nFY 2023\u201324\nFY 2022\u201323\nFY 2021\u201322\nFY 2020\u201321 16.47\n16.34\n14.57\n14.20\n14.67\nGross NPA (%)\nFY 2024\u201325\nFY 2023\u201324\nFY 2022\u201323\nFY 2021\u201322\nFY 2020\u201321 3.70\n2.82\n2.02\n1.43\n1.28\n^y\u2013o\u2013y growth\n11 % in PAT of domestic subsidiaries\n11 % in Axis Finance PAT\n45 % in Axis Securities Broking Revenue\n33 % in Axis Capital Revenue from operations\n9 % in Axis AMC Equity QAAUM\nIntegrated Annual Report 2024-25 90"
+    ]
+  },
+  {
+    "session": "M3",
+    "question": "And its CASA?",
+    "rewritten": "Axis Bank's CASA in FY24?",
+    "answer": "I could not find enough evidence in the indexed documents to answer this reliably.",
+    "citations": [],
+    "retrieved": [
+      "Axis_Bank_Annual_Report_2024_25_Operating_Landsc_547822::p2::t7",
+      "Axis_Bank_Annual_Report_2024_25_Operating_Landsc_547822::p3::t8",
+      "Axis_Bank_Press_Release_Investor_Presentation_Q3_192b14::p28::t147",
+      "Axis_Bank_Annual_Report_2024_25_Business_Perform_fa754f::p21::t123",
+      "Axis_Bank_Press_Release_Investor_Presentation_Q3_192b14::p26::t54"
+    ],
+    "route": {
+      "topics": [
+        "liquidity"
+      ],
+      "doc_types": [],
+      "modality_intent": "table",
+      "institutions": [
+        "Axis Bank"
+      ],
+      "fiscal_years": [
+        "FY24",
+        "FY25"
+      ]
+    },
+    "refused": true,
+    "reason": "no_evidence",
+    "guard_flags": [
+      "follow_up_rewritten",
+      "refusal"
+    ],
+    "timings": {
+      "dos": 0.0,
+      "input_guard": 0.0001,
+      "route_memory": 0.0014,
+      "retrieve": 0.6716,
+      "generate": 1.998,
+      "output_guard": 0.0,
+      "total": 2.6891
+    },
+    "tokens": {
+      "input": 1820,
+      "output": 16,
+      "context": 1392
+    },
+    "cache": "",
+    "variant": "jinja2_optimized",
+    "grounding": 1.0,
+    "context_texts": [
+      "| Trend | What\u2019s Changing | Strategic Implication |\n|---|---|---|\n| Formal Credit Expansion | MSMEs, secured retail loans, and housing finance drive credit growth amid policy support and demand revival. | We continue to expand our focus segments with calibrated growth in secured lending and deeper penetration in semi\u2013urban and rural markets. |\n| Deposit Mobilisation Pressure | Tight liquidity and elevated rates have intensified competition for granular deposits. | We have improved the granularisation in our deposit book and the quality of LCR deposits through targeted acquisitions, product launches, salary credits, and CASA deepening across Bharat branches. |\n| Regulatory Tightening | RBI and SEBI introduced new frameworks on unsecured lending, ESG disclosures (BRSR Core), and data protection (DPDP Act). | We have proactively enhanced governance, upgraded risk models, and embedded compliance\u2013by\u2013design across digital and ESG processes. |\n| Digital\u2013first Consumer Behaviour | UPI, mobile onboarding, and API ecosystems are now the default channels for financial engagement. | With 96%+ digital transactions and GenAI\u2013powered tools like Adi, neo and \u2018Siddhi\u2019 we continue to lead in delivering intuitive, secure, and intelligent customer journeys. |\n| Climate and Sustainability Integration | Climate risk is becoming integral to credit assessment and disclosure mandates. | Through Sustainable bonds, lending to ESG positive sectors, and an in\u2013house ESG Rating model for borrower\u2013level risk review, we are future\u2013proofing our portfolio with responsibility. |\n| Rise of AI and Embedded Finance | GenAI, credit scoring algorithms, and open architecture reshape product delivery and underwriting. | We are building an open, API\u2013led, AI\u2013enabled ecosystem\u2014integrating our offerings into platforms, partners, and everyday financial flows. |",
+      "| Metric | Axis Bank | Our Competitive Positioning Commentary |\n|---|---|---|\n| Total Assets | \u20b916.10 lakh crores | 3rd largest private bank in India |\n| Net Advances | 8% y\u2013o\u2013y | Balanced growth with stable asset quality |\n| Retail Loan | 7% y\u2013o\u2013y | 60% share of book |\n| CASA Ratio | 41% | Among the best\u2013in\u2013class across peer private sector banks |\n| NIM | 3.98% | Sustained margins driven by betet r mix |\n| Net NPA | 0.33% | Among the lowest across peer banks |\n| Consolidated ROE | 16.89% | Competitive profitability |\n| Credit Cards CIF | ~14% market share | 4th largest issuer |\n| UPI Payer PSP Share | ~33% | Strong position |\n| POS Acquiring | 2nd rank | Market share in POS terminals \u2013 ~20%; Leader in Android SmartPOS |",
+      "| Focus on Productivity & Micro market strategy |  | Premiumization |  |  |  | Exclusively curated product propositions |  |  | Bharat Banking | Digital, transformation Partnerships |\n|---|---|---|---|---|---|---|---|---|---|---|\n| SA New to Bank deposits1 up 14% YOY and balances1 per account up 53% YOY |  | 31% CAGR in Burgundy wealth management AUM since Mar\u201920 |  |  |  | 21% YOY growth in Salary Uploads in the NTB Salary book by Dec\u201925 |  |  | ~ 24K extensive distribution network of Common Service Centers (CSC) VLEs 2 | Project NEO aiding higher contribution from transaction- oriented flow businesses |\n| 75% of customer requests serviced digitally as part of Branch of the Future Calibrated branch expansion strategy |  | \u201cRight fit\u201d strategy to accelerate Premiumization \u2018Burgundy Promise\u2019 & \u2018Burgundy Circle of Trust\u2019 launched industry first servicing proposition |  |  |  | SUVIDHA Salary remains amongst the best offerings available in the market today New \u2018Family Banking Program\u2019 and benefits including super premium Magnus Card for Burgundy customers |  |  | Launched fully digitized tractor journey in SFDC Enabled CASA opening at a third-party network on the eKYC platform, building a TD proposition on the eKYC platform | 49% YOY growth in individual RTD by value sourced digitally for Q3FY26 Siddhi empowering Axis Bank colleagues to engage with customers seamlessly |\n| 32% |  |  |  |  |  | 14% |  |  | 2.78 mn |  |",
+      "| Capital & Reserves and Surplus (I in crores) |  | Total Assets (I in crores) |\n|---|---|---|\n| 8% 14% FY 2024\u201325 1,040,811 FY 2023\u201324 965,068 FY 2022\u201323 845,303 FY 2021\u201322 707,947 FY 2020\u201321 614,399 Current Account and Savings Account (CASA) (I in crores) |  | 10% 14% FY 2024\u201325 1,172,952 FY 2023\u201324 1,068,641 FY 2022\u201323 946,945 FY 2021\u201322 821,721 FY 2020\u201321 697,985 Book Value Per Share (I) |",
+      "Axis Bank Document Classification | Confidentiel\nRetail Banking\n39% CASA ratio\n(MEB 3 )\n~51 Mn\nIndividual\ncustomers\n2% QOQ growth in Rural advances\n` 6.88 T n\nAUM in wealth management\n56% Share of Advances 1\n71% Share in total fee 4\n6% YOY growth in Retail advances\n8% | 11% YOY Growth in SA QAB 2 | MEB 3 deposits\n4 th Largest issuer of\nCredit Cards\n1 Share in Bank\u2019s total advances, 2 QAB: Quarterly Average Balance, 3 MEB: Month End Balance, 4 share in Bank\u2019s total fee for Q3FY26"
+    ]
+  }
+]
