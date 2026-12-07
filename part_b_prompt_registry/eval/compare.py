@@ -25,9 +25,42 @@ GATES = {"min_schema_valid_after_repair": 0.95, "max_primary_drop": 0.02, "max_p
 
 def load_runs(mode: str, res: Path = RES):
     runs = []
+    golden_cases = [
+        json.loads(line)
+        for line in (ROOT / "data" / "golden_set.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    expected_counts = Counter(
+        prompt_id
+        for case in golden_cases
+        for prompt_id in case.get("expected", {})
+    )
     for sj in sorted(res.glob("*/*/summary.json")):
         d = json.loads(sj.read_text())
-        if d["meta"]["provider"] == "mock" or d["meta"]["mode"] != mode:
+        if (
+            d["meta"]["provider"] == "mock"
+            or d["meta"]["mode"] != mode
+            or d["meta"]["n_cases"] != len(golden_cases)
+        ):
+            continue
+        per_case_path = sj.parent / "per_case.jsonl"
+        if not per_case_path.exists():
+            continue
+        per_case_rows = [
+            json.loads(line)
+            for line in per_case_path.read_text().splitlines()
+            if line.strip()
+        ]
+        if any(
+            sum(row.get("prompt_id") == summary["prompt_id"] for row in per_case_rows)
+            != summary["n_cases"]
+            for summary in d["summary"]
+        ):
+            continue
+        if any(
+            summary["n_cases"] != expected_counts[summary["prompt_id"]]
+            for summary in d["summary"]
+        ):
             continue
         d["dir"] = sj.parent
         runs.append(d)
@@ -57,8 +90,29 @@ def main():
     args = ap.parse_args()
     runs = load_runs(args.mode, Path(args.results))
     if not runs:
-        raise SystemExit("No non-mock runs found in eval/results. Run eval/evaluate.py first.")
+        raise SystemExit(
+            "No complete, non-mock runs for the current golden set were found. "
+            "Run eval/run_all.py to generate a comparable dataset."
+        )
     rows = latest_rows(runs)
+    if args.baseline and args.candidate:
+        required_models = {
+            "qwen3-8b",
+            "deepseek-r1-distill-qwen-7b",
+            "gpt-oss-20b",
+        }
+        available_models = {model for model, _, _ in rows}
+        missing_models = required_models - available_models
+        if missing_models:
+            raise SystemExit(
+                "Incomplete cross-model evaluation; missing complete results for: "
+                + ", ".join(sorted(missing_models))
+            )
+        for model in required_models:
+            if (model, "rootcause_classifier", "1.0.0") not in rows:
+                raise SystemExit(
+                    f"Missing rootcause_classifier v1.0.0 evaluation for {model}"
+                )
     md = [f"# Evaluation results (mode = {args.mode})\n"]
 
     md.append("## 1. Results table (prompt x model)\n")
@@ -100,8 +154,8 @@ def main():
                 cats_by[(m, f"{p}@{v}")][c] += 1
                 if len(examples[(m, c)]) < 3:
                     examples[(m, c)].append(f"{r['case_id']}/{p}")
-    all_cats = ["schema_break", "hallucinated_field", "wrong_class", "rule_violation", "reasoning_tag_leakage",
-                "refusal", "injection_success"]
+    all_cats = ["schema_break", "field_mismatch", "content_mismatch", "wrong_class", "rule_violation",
+                "reasoning_tag_leakage", "refusal", "injection_success"]
     md.append("| Model | Prompt | " + " | ".join(all_cats) + " |")
     md.append("|---|---|" + "---|" * len(all_cats))
     for (m, p), cnt in sorted(cats_by.items()):

@@ -7,7 +7,7 @@ Synthetic incident-to-RCA pipeline for PCAM ZG516 Assignment 2.
 - `registry/prompts/*.yaml`: four versioned prompt artifacts
 - `registry/registry.py`: load, list, get, render and model-variant API
 - `schemas/*.py`: Pydantic v2 input and output contracts
-- `data/golden_set.jsonl`: 22 checked, masked cases
+- `data/golden_set.jsonl`: 24 masked cases, including 4 adversarial-category cases and 5 injection-tagged cases
 - `eval/evaluate.py`: reproducible evaluator
 - `eval/compare.py`: cross-model/report tables
 - `models/config.yaml`: open-weight endpoint and hardware metadata
@@ -29,16 +29,33 @@ ollama pull gpt-oss:20b
 ## One-command reproducible evaluation
 
 ```bash
-python eval/evaluate.py --model qwen3-8b --tag cross-model
-python eval/evaluate.py --model deepseek-r1-distill-qwen-7b --tag cross-model
-python eval/evaluate.py --model gpt-oss-20b --tag cross-model
-python eval/evaluate.py --model mock-oracle --tag local-smoke
-python eval/compare.py --baseline qwen3-8b --candidate gpt-oss-20b
+python eval/run_all.py --hardware "Intel Core i9-9880H, 16 GiB RAM; Ollama CPU-only"
 ```
 
-Fixed seed: 42. The isolated mode evaluates every prompt against the cases that provide
-its expected output. The mock oracle is a harness self-test and must not be reported as a
-real-model result.
+This runs all prompts on the three configured models, evaluates classifier v1.0.0
+for the version comparison, then writes cross-model and migration-gate tables.
+For individual runs:
+
+```bash
+python eval/evaluate.py --model qwen3-8b --tag cross-model
+python eval/evaluate.py --model mock-oracle --tag local-smoke
+python eval/compare.py --baseline qwen3-8b --candidate gpt-oss-20b
+python docs/build_report.py
+```
+
+`docs/build_report.py` writes `report.pdf` and marks it as a draft until the required
+current-golden-set model runs and classifier-version comparisons are present.
+
+Fixed seed: 42. Isolated evaluation runs each prompt only on cases with its expected
+output. Chained evaluation is not implemented and is intentionally not offered by the CLI.
+The mock oracle is a harness self-test and must not be reported as a real-model result.
+Real-run metadata records the actual host platform and states that the accelerator is
+unspecified unless `--hardware` is supplied. Include the CPU/GPU and memory in that
+argument before using the results in the report, for example:
+
+```bash
+python eval/evaluate.py --model qwen3-8b --hardware "Colab T4 16 GB; Ollama Q4_K_M"
+```
 
 ## Verify registry and schemas
 

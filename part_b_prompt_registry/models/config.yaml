@@ -1,6 +1,6 @@
-# Model endpoints. All models are open-weight and served through an OpenAI-compatible API.
-# Default: Ollama running inside Google Colab (see notebooks/PartB_Colab.ipynb).
-# vLLM alternative: set base_url to http://localhost:8000/v1 and model_name to the HF repo id.
+# Model endpoints. All models are open-weight.
+# Default: Ollama's native chat API, which records token counts and applies think settings.
+# For an OpenAI-compatible server, set provider to vllm and base_url to http://localhost:8000/v1.
 # 'variant_alias' lets a new model reuse an existing registry variant (e.g. qwen2.5-14b -> qwen2.5-7b-instruct).
 # Record provider / quantisation / hardware - they change results and are reported.
 defaults:
