@@ -1,0 +1,2 @@
+prompt_id,version,model,n_cases,schema_valid_first_pass,schema_valid_after_repair,primary_metric,primary_value,latency_p50_s,latency_p95_s,avg_input_tokens,avg_output_tokens,est_cost_usd_total
+rootcause_classifier,1.0.0,deepseek-r1-distill-qwen-7b,8,0.875,1.0,macro_f1,0.39999999999999997,18.385181102000388,40.20790434900027,844.5,634.9,0.0163

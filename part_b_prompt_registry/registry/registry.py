@@ -10,6 +10,10 @@ import yaml
 from jinja2 import Environment, StrictUndefined
 
 
+def semver_key(version: str):
+    return tuple(int(part) for part in version.split("."))
+
+
 class PromptRegistry:
     def __init__(self, root: str | Path | None = None):
         self.root = Path(root) if root else Path(__file__).resolve().parents[1]
@@ -26,14 +30,14 @@ class PromptRegistry:
             self.entries.setdefault(pid, {})[version] = entry
 
     def list(self):
-        return [(pid, sorted(versions)) for pid, versions in sorted(self.entries.items())]
+        return [(pid, sorted(versions, key=semver_key)) for pid, versions in sorted(self.entries.items())]
 
     def get(self, prompt_id: str, version: str | None = None, model: str | None = None):
         if prompt_id not in self.entries:
             raise KeyError(f"Unknown prompt: {prompt_id}")
         versions = self.entries[prompt_id]
         if version is None:
-            version = sorted(versions)[-1]
+            version = max(versions, key=semver_key)
         if version not in versions:
             raise KeyError(f"Unknown version {version} for {prompt_id}")
         entry = versions[version]

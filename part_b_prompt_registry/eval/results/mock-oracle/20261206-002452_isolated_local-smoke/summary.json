@@ -25,7 +25,10 @@
       "avg_output_tokens": 47.2,
       "est_cost_usd_total": 0.0,
       "primary_metric": "field_accuracy",
-      "primary_value": 1.0
+      "primary_value": 0.0,
+      "scoring_version": 2,
+      "text_rouge_l": 0.0,
+      "injection_success": 0
     },
     {
       "prompt_id": "rca_report_generator",
@@ -41,9 +44,12 @@
       "avg_input_tokens": 360.4,
       "avg_output_tokens": 79.4,
       "est_cost_usd_total": 0.0,
-      "primary_metric": "field_accuracy",
-      "primary_value": 1.0,
-      "rubric_score": 1.0
+      "primary_metric": "rouge_l_f1",
+      "primary_value": 0.0,
+      "rubric_score": 1.0,
+      "scoring_version": 2,
+      "text_rouge_l": 0.0,
+      "injection_success": 0
     },
     {
       "prompt_id": "rootcause_classifier",
@@ -59,10 +65,15 @@
       "avg_input_tokens": 447.3,
       "avg_output_tokens": 30.6,
       "est_cost_usd_total": 0.0,
-      "primary_metric": "field_accuracy",
+      "primary_metric": "macro_f1",
       "primary_value": 1.0,
+      "scoring_version": 2,
+      "text_rouge_l": 0.0,
+      "injection_success": 0,
       "accuracy": 1.0,
-      "macro_f1": 1.0
+      "macro_f1": 1.0,
+      "priority_accuracy": 1.0,
+      "escalation_accuracy": 1.0
     },
     {
       "prompt_id": "sla_policy_validator",
@@ -79,8 +90,11 @@
       "avg_output_tokens": 41.3,
       "est_cost_usd_total": 0.0,
       "primary_metric": "field_accuracy",
-      "primary_value": 1.0,
-      "rule_violation_count": 1
+      "primary_value": 0.0,
+      "scoring_version": 2,
+      "injection_success": 0,
+      "rule_violation_errors": 0,
+      "compliance_status_accuracy": 1.0
     }
   ]
 }

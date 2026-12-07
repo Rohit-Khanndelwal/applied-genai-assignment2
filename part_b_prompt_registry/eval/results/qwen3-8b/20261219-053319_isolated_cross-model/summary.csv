@@ -1,0 +1,5 @@
+prompt_id,version,model,n_cases,schema_valid_first_pass,schema_valid_after_repair,primary_metric,primary_value,latency_p50_s,latency_p95_s,avg_input_tokens,avg_output_tokens,est_cost_usd_total
+incident_extractor,1.0.0,qwen3-8b,9,1.0,1.0,field_accuracy,0.8300653594771242,7.686947061999945,18.092217584999617,3065.8,245.0,0.0087
+rca_report_generator,1.0.0,qwen3-8b,6,0.5,0.8333333333333334,rouge_l_f1,0.16008033295872023,38.90559384500011,89.45689141500043,1632.0,1119.7,0.0232
+rootcause_classifier,1.1.0,qwen3-8b,8,1.0,1.0,macro_f1,0.8888888888888888,4.127102465999997,5.353897579000204,1044.1,105.4,0.0033
+sla_policy_validator,1.0.0,qwen3-8b,3,0.6666666666666666,0.6666666666666666,field_accuracy,0.43333333333333335,13.545282916999895,77.2547790550002,1656.3,944.3,0.01

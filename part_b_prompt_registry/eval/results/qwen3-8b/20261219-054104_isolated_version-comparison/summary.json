@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "model": "qwen3-8b",
+    "provider": "ollama",
+    "quantisation": "Q4_K_M (GGUF)",
+    "hardware": "Linux-6.6.159+-x86_64-with-glibc2.39; Tesla T4, 15360 MiB; Ollama",
+    "mode": "isolated",
+    "seed": 42,
+    "n_cases": 24,
+    "prompt_versions": "1.0.0"
+  },
+  "summary": [
+    {
+      "prompt_id": "rootcause_classifier",
+      "version": "1.0.0",
+      "model": "qwen3-8b",
+      "n_cases": 8,
+      "schema_valid_first_pass": 1.0,
+      "schema_valid_after_repair": 1.0,
+      "repair_attempts": 0,
+      "repair_successes": 0,
+      "latency_p50_s": 8.208344902000135,
+      "latency_p95_s": 8.806609178999679,
+      "avg_input_tokens": 809.1,
+      "avg_output_tokens": 193.5,
+      "est_cost_usd_total": 0.0056,
+      "cost_basis": "GPU-time estimate: inference seconds x $0.35/GPU-hour",
+      "primary_metric": "macro_f1",
+      "primary_value": 0.8888888888888888,
+      "token_count_source": "Ollama prompt_eval_count/eval_count",
+      "scoring_version": 2,
+      "text_rouge_l": 0.23872680861159792,
+      "injection_success": 1,
+      "accuracy": 0.875,
+      "macro_f1": 0.8888888888888888,
+      "priority_accuracy": 0.875,
+      "escalation_accuracy": 0.125
+    }
+  ]
+}

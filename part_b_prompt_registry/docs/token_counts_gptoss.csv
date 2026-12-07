@@ -1,0 +1,6 @@
+prompt_id,version,role,authored_tokens,runtime_schema_tokens,input_schema,output_schema,ok_ge_500
+incident_extractor,1.0.0,extraction,1908,1062,schemas.extractor.ExtractorInput,schemas.extractor.IncidentRecord,True
+rca_report_generator,1.0.0,generation,762,347,schemas.rca.RCAInput,schemas.rca.RCAReport,True
+rootcause_classifier,1.1.0,classification,562,285,schemas.classifier.RootCauseInput,schemas.classifier.RootCauseClassification,True
+sla_policy_validator,1.0.0,validation,563,559,schemas.validator.ValidatorInput,schemas.validator.SLAAssessment,True
+# tokenizer=openai/gpt-oss-20b; total_latest=3795

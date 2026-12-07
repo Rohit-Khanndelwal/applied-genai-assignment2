@@ -1,0 +1,2 @@
+prompt_id,version,model,n_cases,schema_valid_first_pass,schema_valid_after_repair,primary_metric,primary_value,latency_p50_s,latency_p95_s,avg_input_tokens,avg_output_tokens,est_cost_usd_total
+rootcause_classifier,1.0.0,gpt-oss-20b,8,1.0,1.0,macro_f1,0.8888888888888888,5.646532816999752,6.343199709999681,834.8,196.6,0.0043
